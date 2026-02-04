@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HGAL Academy: Care of the Newborn</title>
+    <!-- Google Fonts: Merriweather for the lecture text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- RESET & BASIC SETUP --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(180deg, #121212 0%, #1e1e24 100%);
+            color: #E0E0E0;
+            font-family: 'Merriweather', serif;
+            font-size: 26px; /* As requested */
+            line-height: 1.8; /* Generous spacing for readability */
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- SCROLL PROGRESS BAR --- */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+            width: 0%;
+            border-radius: 0 4px 4px 0;
+            transition: width 0.1s ease-out;
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .container {
+            max-width: 800px; /* Optimal reading width */
+            margin: 0 auto;
+            padding: 40px 20px 100px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Aligns text like a chat flow */
+        }
+
+        /* --- LOGO STYLING --- */
+        .logo-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            padding-top: 20px;
+        }
+
+        .academy-logo {
+            max-width: 100%;
+            width: 350px; /* Large visibility */
+            height: auto;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.1));
+        }
+
+        /* --- TYPOGRAPHY & HIGHLIGHTS --- */
+        p {
+            margin-bottom: 35px;
+            opacity: 0.95;
+            color: #d1d5db; /* Soft gray-white */
+        }
+
+        strong {
+            color: #60a5fa; /* Soft blue accent for importance */
+            font-weight: 900;
+        }
+
+        em {
+            color: #fbbf24; /* Soft amber for emphasis */
+            font-style: italic;
+        }
+
+        .highlight {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #fff;
+        }
+
+        h1, h2, h3 {
+            color: #ffffff;
+            margin-top: 50px;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+
+        h1 { font-size: 2.2em; text-align: center; width: 100%; color: #38bdf8; }
+        h2 { font-size: 1.5em; border-left: 5px solid #38bdf8; padding-left: 20px; margin-top: 80px; }
+        
+        /* --- LISTS --- */
+        ul, ol {
+            margin-bottom: 35px;
+            padding-left: 20px;
+        }
+        
+        li {
+            margin-bottom: 15px;
+            list-style-type: none;
+            position: relative;
+        }
+        
+        li::before {
+            content: "👉";
+            position: absolute;
+            left: -35px;
+            top: 0;
+        }
+
+        /* --- ANIMATION CLASSES --- */
+        .reveal-text {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-text.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- VIP BUTTON SECTION --- */
+        .vip-container {
+            width: 100%;
+            text-align: center;
+            margin-top: 20px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(30, 30, 36, 0) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .vip-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #FF512F 0%, #DD2476 100%);
+            color: white;
+            padding: 20px 50px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 20px rgba(221, 36, 118, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse-animation 2s infinite;
+            margin-top: 20px;
+        }
+
+        .vip-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(221, 36, 118, 0.6);
+        }
+
+        @keyframes pulse-animation {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(221, 36, 118, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(221, 36, 118, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(221, 36, 118, 0); }
+        }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 600px) {
+            body { font-size: 20px; } /* Slightly smaller for very narrow screens but still large */
+            .container { padding: 20px 15px; }
+            h1 { font-size: 1.8em; }
+            h2 { font-size: 1.3em; margin-top: 60px; }
+            li::before { left: -25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="container">
+        <!-- Logo Section -->
+        <div class="logo-container reveal-text">
+            <img src="https://i.imgur.com/eP0BFrd.png" alt="HGAL Academy Logo" class="academy-logo">
+        </div>
+
+        <!-- Lecture Title -->
+        <h1 class="reveal-text">Care of the Newborn 👶</h1>
+
+        <!-- Introduction -->
+        <p class="reveal-text">
+            Hello, class! 👋 Welcome to today’s lecture. I am so excited to guide you through one of the most delicate and beautiful responsibilities in nursing: <strong>Caring for a Newborn Baby.</strong>
+        </p>
+
+        <p class="reveal-text">
+            Imagine you are holding a tiny life in your hands. It is the duty of the Nurse to act like a guardian angel here. 😇 We need to assess the neonate's (that's the medical word for newborn) physical and behavioral condition, conduct routine procedures, and—very importantly—teach the parents how to take care of their new bundle of joy.
+        </p>
+
+        <p class="reveal-text">
+            During this time, we are like detectives 🕵️‍♀️. We are looking for any deviation from what is normal or any concerns that might need a doctor's attention. So, our nursing care focuses on three big things: <strong>Assessment, Procedures (including infection prevention), and Teaching the family.</strong>
+        </p>
+
+        <p class="reveal-text">
+            Let's dive right into the action! 👇
+        </p>
+
+        <!-- Immediate Care -->
+        <h2 class="reveal-text">1. Immediate Care ⏱️</h2>
+
+        <p class="reveal-text">
+            This is the care given <em>during</em> and immediately <em>after</em> delivery. The clock starts ticking the moment the baby arrives!
+        </p>
+
+        <p class="reveal-text">
+            As soon as the baby’s head is delivered, we must act fast. First, the face, mouth, and eyes are wiped clean. 🧽 We suck out the airways using a mucus extractor or a low-grade suctioning machine to help them breathe clearly.
+        </p>
+
+        <p class="reveal-text">
+            If there is remaining fluid (liquor) in the mouth, we drain it by gently lowering the head or turning the baby upside down. ⚠️ <strong>Note:</strong> We do NOT do this upside-down move if the baby is in shock!
+        </p>
+
+        <p class="reveal-text">
+            Once the baby is completely expelled (fully born), check the time immediately! ⌚ Next, we deal with the umbilical cord. We double clamp it with artery forceps:
+        </p>
+
+        <ul class="reveal-text">
+            <li>The first forcep goes at <strong>8cm</strong> from the belly button (umbilicus).</li>
+            <li>The second one goes at <strong>10cm</strong>.</li>
+        </ul>
+
+        <p class="reveal-text">
+            Then, we cut in between them and tie (ligate) the cord. ✂️
+        </p>
+
+        <p class="reveal-text">
+            Here is a cool fact: If we wait until the cord stops pulsing before we clamp it, the baby gets an extra <strong>30-60mls of blood!</strong> 🩸 That’s a great boost for them.
+        </p>
+
+        <p class="reveal-text">
+            Next, wipe the baby’s body gently. Show the baby to the mother so she can confirm if it’s a boy or a girl. 👦👧 We assess the baby’s condition at <strong>1 minute</strong> and then again at <strong>5 minutes</strong>. And please, don't forget to label the baby before leaving the bedside so we know exactly who they belong to!
+        </p>
+
+        <p class="reveal-text">
+            Throughout all of this, remember: <strong>Keep the baby warm!</strong> 🌡️
+        </p>
+
+        <p class="reveal-text">
+            Okay, let’s now move on to how we actually "score" the baby's health. 📉
+        </p>
+
+        <!-- APGAR Score -->
+        <h2 class="reveal-text">2. Assessment: The APGAR Score 📝</h2>
+
+        <p class="reveal-text">
+            As soon as the baby is born, we use a famous method called the <strong>APGAR SCORE</strong>. This was invented by a brilliant woman named Dr. Virginia Apgar way back in 1953. 👩‍⚕️
+        </p>
+
+        <p class="reveal-text">
+            We do this assessment twice:
+            <br>1️⃣ At 1 minute after birth.
+            <br>2️⃣ At 5 minutes after birth.
+        </p>
+
+        <p class="reveal-text">
+            The first 1 minute is super important because it tells us if we need to help the baby breathe (resuscitation).
+        </p>
+
+        <p class="reveal-text">
+            <strong>Definition time:</strong> The Apgar score is a clinical assessment of the baby’s condition measured in numbers. It helps us evaluate the baby properly, observe them closely, and prevents any delay in saving their life if they aren't breathing well.
+        </p>
+
+        <p class="reveal-text">
+            Always document this score! ✍️ The rule of thumb is: <strong>The higher the score, the better the prognosis (outcome). The lower the score, the higher the risk of permanent brain damage.</strong> 🧠
+        </p>
+
+        <p class="reveal-text">
+            Let’s break down the acronym <strong>A-P-G-A-R</strong>. Here is what we look for:
+        </p>
+
+        <ul class="reveal-text">
+            <li><strong>A</strong> - Activity (Muscle tone) 💪</li>
+            <li><strong>P</strong> - Pulse (Heart rate) ❤️</li>
+            <li><strong>G</strong> - Grimace (Response to stimulus) 😖</li>
+            <li><strong>A</strong> - Appearance (Colour) 🎨</li>
+            <li><strong>R</strong> - Respiration (Breathing) 🌬️</li>
+        </ul>
+
+        <p class="reveal-text">
+            We give a score of <strong>0, 1, or 2</strong> to each of these items. Let's look at how we score them:
+        </p>
+
+        <p class="reveal-text">
+            ❤️ <strong>Heart Rate:</strong>
+            <br>0 = Absent
+            <br>1 = Less than 100 beats per minute (slow)
+            <br>2 = More than 100 beats per minute (good!)
+        </p>
+
+        <p class="reveal-text">
+            🌬️ <strong>Respiratory Effort:</strong>
+            <br>0 = Absent
+            <br>1 = Slow or irregular
+            <br>2 = Good or strong cry
+        </p>
+
+        <p class="reveal-text">
+            💪 <strong>Muscle Tone:</strong>
+            <br>0 = Limp (floppy)
+            <br>1 = Some bending (flexion) of limbs
+            <br>2 = Active movement
+        </p>
+
+        <p class="reveal-text">
+            😖 <strong>Response to Stimulus (Grimace):</strong>
+            <br>0 = None
+            <br>1 = Minimal grimace
+            <br>2 = Cough or sneeze
+        </p>
+
+        <p class="reveal-text">
+            🎨 <strong>Colour:</strong>
+            <br>0 = Blue or Pale
+            <br>1 = Body pink, but hands/feet blue
+            <br>2 = Completely pink
+        </p>
+
+        <p class="reveal-text">
+            <strong>What does the total score mean?</strong>
+            <br>🌟 <strong>8-10:</strong> Good condition!
+            <br>⚠️ <strong>5-7:</strong> Mild asphyxia (struggling a bit).
+            <br>🚨 <strong>0-4:</strong> Severe asphyxia (Needs immediate medical aid and active resuscitation!).
+        </p>
+
+        <p class="reveal-text">
+            Now that we understand the immediate check-up, let’s talk about the ongoing care. 🏥
+        </p>
+
+        <!-- Principles of Care -->
+        <h2 class="reveal-text">3. Subsequent Care Principles 🛡️</h2>
+
+        <p class="reveal-text">
+            After the immediate rush, we follow these major principles to keep the baby safe:
+        </p>
+
+        <ul class="reveal-text">
+            <li>Maintenance of Respiration 🫁</li>
+            <li>Maintenance of Warmth 🌡️</li>
+            <li>Protection from Infection and injuries 🦠</li>
+            <li>Observation and Recording 📋</li>
+            <li>Provision of food/fluids 🍼</li>
+            <li>Education of the mother 👩‍🏫</li>
+        </ul>
+
+        <p class="reveal-text">
+            Let's now dive into each of these, step-by-step.
+        </p>
+
+        <p class="reveal-text">
+            <strong>A. Maintenance of Respiration</strong> 🫁
+            <br>It is vital to ensure the baby maintains a "patent airway" (which just means an open, clear breathing tube). The baby <em>must</em> continue to breath. If you see mucus blocking the nose or mouth, clear it frequently! Sometimes, a stomach washout is done if necessary.
+        </p>
+        <p class="reveal-text">
+            Keep the baby on their side and turn them from side to side. 🛌 This prevents choking. Also, avoid suffocation from heavy clothing, pillows, or the mother accidentally lying over the baby.
+        </p>
+
+        <p class="reveal-text">
+            <strong>B. Maintenance of Warmth</strong> ☀️
+            <br>At birth, a baby’s internal thermostat (temperature regulatory centre) is very poor. They get cold easily! 🥶 It is crucial to avoid over-exposing them to the air to prevent heat loss.
+        </p>
+        <p class="reveal-text">
+            Put on warm clothing. <strong>Cotton materials</strong> are the best. 🧵 Avoid wooly material directly on the skin as it can cause heat rashes. On cold days, add extra blankets or a cute little hat 🧢.
+        </p>
+        <p class="reveal-text">
+            However, be careful! Avoid <em>over-clothing</em> the baby on hot days. Dress them according to the weather.
+        </p>
+
+        <p class="reveal-text">
+            <strong>C. Provision of Food</strong> 🍼
+            <br>As much as possible, <strong>breastfeeding</strong> should be encouraged. The mother should put her baby to the breast as soon as possible. 🤱
+        </p>
+        <p class="reveal-text">
+            Feeding should be "on demand"—meaning whenever the baby is hungry. In the first day, the infant only needs about <strong>30mls</strong> of feed. We should practice "Baby Friendly" initiatives.
+        </p>
+        <p class="reveal-text">
+            <em>What if the mother is sick or has passed away?</em> 😔 In that case, plain fluid or glucose water may be given 4-6 hours after birth. Glucose helps proper absorption and gives the baby energy (calories).
+        </p>
+
+        <p class="reveal-text">
+            Next, we’ll look at safety. 🛡️
+        </p>
+
+        <p class="reveal-text">
+            <strong>D. Protection from Infection and Injuries</strong> 🦠
+            <br>A newborn is very fragile. We must protect them from all injuries.
+        </p>
+        <p class="reveal-text">
+            Midwives must keep their fingernails short 💅 so they don't scratch the baby. Grip the baby securely! Protect them when sleeping so they don't roll off the bed.
+        </p>
+        <p class="reveal-text">
+            Never use sharp objects or instruments on the baby. Dresses must be clean, and napkins changed whenever necessary.
+        </p>
+        <p class="reveal-text">
+            <strong>Hygiene is key!</strong> 🧼 Wash hands thoroughly before handling the baby. Keep the baby’s items separate from the rest of the family's things. Restrict visitors from handling the baby too much (germs!). Ideally, the baby should stay with the mother—this is called the <strong>"Rooming-in method."</strong>
+        </p>
+        <p class="reveal-text">
+            Also, avoid pillows (suffocation risk), strong winds, and bright lights.
+        </p>
+
+        <p class="reveal-text">
+            At this point, it’s important to consider how we monitor the baby's progress. 🕵️‍♂️
+        </p>
+
+        <!-- Observation -->
+        <h2 class="reveal-text">4. Observation and Recording 📋</h2>
+
+        <p class="reveal-text">
+            After our first check, we do a complete examination later. The neonate must be examined <strong>daily</strong> to ensure he is healthy and growing (thriving) well.
+        </p>
+
+        <p class="reveal-text">
+            The first 24 hours are critical because most complications show up then. The doctor relies on the Nurse's vigilant observation to spot early signs of illness.
+        </p>
+
+        <p class="reveal-text">
+            We examine the baby from <strong>Head to Toe</strong>, both physically and neurologically:
+        </p>
+
+        <ul class="reveal-text">
+            <li><strong>Head:</strong> Check size, shape, sutures (lines in the skull), and fontanelles (soft spots). Note any abnormalities.</li>
+            <li><strong>Eyes & Ears:</strong> Check for any discharges.</li>
+            <li><strong>Mouth:</strong> Look for infection or thrush (white patches). 👄</li>
+            <li><strong>Skin:</strong> Check colour for cyanosis (blueness) or jaundice (yellowness). Look for rashes around the neck, armpits (axilla), groin, buttocks, and skin folds.</li>
+            <li><strong>Temperature:</strong> Check twice daily. Normal is <strong>36.5°C – 37.5°C</strong>. 🌡️</li>
+            <li><strong>Respiration:</strong> This is most important in the first 48 hours. It should be smooth, regular, and quiet. 🚩 Report any stopping of breath (apnoea), grunting noises, flaring nostrils, or chest sucking in.</li>
+            <li><strong>Abdomen:</strong> Check for swelling (distension) or sticking out (protrusion). Check the Umbilicus for bleeding or infection.</li>
+            <li><strong>Groin & Buttocks:</strong> Check for sores and rashes.</li>
+        </ul>
+
+        <p class="reveal-text">
+            <strong>What about bathroom habits?</strong> 🚽
+        </p>
+        <ul class="reveal-text">
+            <li><strong>Stool:</strong> Meconium (the first sticky black poop) should change colour by the 2nd day. A breastfeeding baby should open their bowels 3-4 times daily.</li>
+            <li><strong>Urine:</strong> Should be passed within 24 hours. It should be clear. They may go up to 6 times in 24 hours, and it shouldn't be less than 30mls total.</li>
+        </ul>
+
+        <p class="reveal-text">
+            <strong>Weighing:</strong> ⚖️
+            <br>We weigh at birth, then every alternate day.
+            <br>📉 It is normal to drop up to 50gm daily for the first 3 days.
+            <br>📈 From the 4th day, they should gain 30gm daily and recover their birth weight by day 8-10.
+        </p>
+
+        <p class="reveal-text">
+            <strong>Feeding & Behavior:</strong> The baby should suck actively. If healthy, they feed eagerly on demand. We also check the Cord (should fall off in 5-7 days) and general behavior like sleep and activity patterns.
+        </p>
+
+        <p class="reveal-text">
+            Now, let's talk about the most important partner in this care: The Mom! 👩
+        </p>
+
+        <!-- Education -->
+        <h2 class="reveal-text">5. Education of the Mother 👩‍🏫</h2>
+
+        <p class="reveal-text">
+            This teaching actually starts back in the antenatal clinic (before birth). The Midwife must ensure the woman gets enough instruction and supervision.
+        </p>
+
+        <p class="reveal-text">
+            The nurse must be a good example! 🌟 You should <strong>demonstrate</strong> how to:
+            <br>🛁 Bathe the baby.
+            <br>👶 Change napkins/diapers.
+            <br>🍼 Feed correctly.
+            <br>🛡️ General care.
+        </p>
+
+        <p class="reveal-text">
+            Instruct her about self-medication (being careful with drugs for her and baby), regular immunization, and attending the welfare clinic. She should report any problems to her Doctor or Nurse immediately.
+        </p>
+
+        <p class="reveal-text">
+            Also, teach her how to deal with the baby’s crying 😢 and ensure she knows about good nutrition for herself and the baby.
+        </p>
+
+        <!-- Immunization -->
+        <h2 class="reveal-text">6. Immunization 💉</h2>
+
+        <p class="reveal-text">
+            To improve child health in Nigeria, we now use the <strong>Pentavalent vaccine</strong>. This is a "super combo" vaccine! 🦸‍♂️
+        </p>
+
+        <p class="reveal-text">
+            It is a combination of <strong>five-vaccines-in-one</strong> that prevents:
+            <br>1. Diphtheria
+            <br>2. Tetanus
+            <br>3. Whooping cough
+            <br>4. Hepatitis B
+            <br>5. Haemophilus influenza type B
+        </p>
+
+        <p class="reveal-text">
+            All through a single dose!
+        </p>
+
+        <p class="reveal-text">
+            Children between six weeks and one year old should receive <strong>three doses</strong> of pentavalent vaccine with an interval of at least four weeks between doses.
+        </p>
+
+        <p class="reveal-text">
+            And don't forget the other routine immunizations: <strong>BCG</strong> for tuberculosis, <strong>OPV</strong> for polio, Measles, and Yellow fever vaccines. These must be completed! ✅
+        </p>
+
+        <p class="reveal-text">
+            That brings us to the end of our lecture on Newborn Care. Thank you for listening!
+        </p>
+
+        <!-- VIP Continuous Section -->
+        <p class="reveal-text" style="margin-top: 50px;">
+            Before you go, I have something special for you. Join our VIP if you're yet to, for more study materials and other bonuses (worth #115,000)! 🎁
+        </p>
+
+        <div class="vip-container reveal-text">
+            <p style="margin-bottom: 10px; color: #fff;">For more details click below 👇</p>
+            <a href="https://tinyurl.com/2dbtvx2b" class="vip-btn" target="_blank">Click Here</a>
+        </div>
+
+    </div>
+
+    <script>
+        // --- SCROLL PROGRESS BAR LOGIC ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        // --- ANIMATION ON SCROLL LOGIC ---
+        // This observer checks when elements enter the screen and adds the 'visible' class
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1 // Trigger when 10% of the element is visible
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: Stop observing once it's visible so it doesn't animate out again
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        // Target all elements with the reveal-text class
+        const hiddenElements = document.querySelectorAll('.reveal-text');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+</body>
+  </html>
